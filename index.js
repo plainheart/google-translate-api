@@ -122,16 +122,16 @@ const api = async function (text, opts, gotopts) {
     gotopts = deepClone(gotopts);
 
     const query = {
-        'client': 'gtx',
+        'client': 'at',
         'dt': 't',
         'sl': opts.from,
         'tl': opts.to,
         'q': text
     };
     const url = 'https://translate.googleapis.com/translate_a/single';
-    gotopts.searchParams = query;
+    gotopts.form = query;
 
-    const res = await got(url, gotopts).json();
+    const res = await got.post(url, gotopts).json();
     return {
         text: res[0].map(r => r[0]).join(''),
         from: res[2],

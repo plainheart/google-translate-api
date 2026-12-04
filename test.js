@@ -10,7 +10,7 @@ test.beforeEach(() => {
 });
 
 ['chrome', 'api', 'dictExt', 'website'].forEach(endpoint => {
-    test(`translate via endpoint: ${endpoint}`, async t => {
+    test.serial(`translate via endpoint: ${endpoint}`, async t => {
         const res = await translate(
             `你好`,
             { to: 'en', endpointFallback: false, endpoints: [endpoint], randomEndpoint: false, raw: true },
@@ -31,5 +31,8 @@ test.beforeEach(() => {
         console.log(JSON.stringify(res, null, 2));
         t.truthy(res.text === 'Hello' || res.text === 'Hello there');
         t.is(res.from, 'zh-CN');
+
+        // Random delay to avoid hitting rate limits
+        await new Promise(resolve => setTimeout(resolve, Math.max(1000, Math.random() * 5000)));
     });
 });
