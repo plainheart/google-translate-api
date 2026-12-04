@@ -1,6 +1,6 @@
 {
   "name": "@plainheart/google-translate-api",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A free API for Google Translate with multiple endpoints for Node.js",
   "main": "index.js",
   "types": "index.d.ts",
